@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Lab member. `interests` and `links` are stored as JSON strings (SQLite has no JSON column type).
+model Person {
+  id        String   @id @default(cuid())
+  name      String
+  role      String   // professor | postdoc | phd | master | ra | intern | alumni
+  title     String   // position shown under the name
+  photo     String?  // URL or /uploads/xxx
+  interests String   @default("[]") // JSON array of research directions
+  bio       String?
+  links     String   @default("{}") // JSON object: homepage, email, scholar, github, linkedin, twitter
+  joined    DateTime?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

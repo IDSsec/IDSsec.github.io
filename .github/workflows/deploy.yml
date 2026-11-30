@@ -1,0 +1,50 @@
+# Build the public site as static files and publish it to GitHub Pages (https://idssec.github.io).
+# Pages has no server, so /admin, /api and the proxy are left out of this build; People is
+# rendered from prisma/members.json at build time. Repo setting: Pages > Source = GitHub Actions.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: file:./dev.db
+      STATIC_EXPORT: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build the member database from members.json
+        run: npx prisma migrate deploy && npm run db:seed
+      - name: Drop server-only routes
+        run: rm -rf src/app/admin src/app/api src/proxy.ts
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

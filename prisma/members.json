@@ -1,0 +1,712 @@
+[
+  {
+    "id": "seekiong-ng",
+    "name": "See-Kiong Ng",
+    "role": "professor",
+    "title": "Professor",
+    "interests": [
+      "AI Security",
+      "AI for Security",
+      "Data Science"
+    ],
+    "links": {
+      "scholar": "https://scholar.google.com/citations?user=_wsommYAAAAJ",
+      "linkedin": "https://www.linkedin.com/in/seekiong",
+      "homepage": "https://www.comp.nus.edu.sg/~ngsk/"
+    },
+    "joined": null,
+    "end": null,
+    "bio": null,
+    "sortOrder": 0
+  },
+  {
+    "id": "jinyu-cai",
+    "name": "Jinyu Cai",
+    "role": "postdoc",
+    "title": "Research Fellow",
+    "interests": [
+      "Anomaly detection"
+    ],
+    "links": {
+      "email": "jinyucai1995@gmail.com",
+      "scholar": "https://scholar.google.com/citations?user=g9TVoA0AAAAJ",
+      "homepage": "https://jinyucai95.github.io/"
+    },
+    "joined": "2023-08-01",
+    "end": "2028-08-30",
+    "bio": null,
+    "sortOrder": 1
+  },
+  {
+    "id": "renyang-liu",
+    "name": "Renyang Liu",
+    "role": "postdoc",
+    "title": "Research Fellow",
+    "interests": [
+      "AI Security",
+      "AI for Security"
+    ],
+    "links": {
+      "email": "ryliu@nus.edu.sg",
+      "homepage": "https://ryliu68.github.io/",
+      "scholar": "https://scholar.google.com/citations?user=yUJafNAAAAAJ",
+      "linkedin": "https://www.linkedin.com/in/renyang-liu-64b962301"
+    },
+    "joined": "2024-08-12",
+    "end": null,
+    "bio": null,
+    "sortOrder": 2
+  },
+  {
+    "id": "dong-huang",
+    "name": "Dong Huang",
+    "role": "postdoc",
+    "title": "Research Fellow",
+    "interests": [
+      "Code Generation",
+      "Reinforcement Learning"
+    ],
+    "links": {
+      "email": "dhuang@nus.edu.sg",
+      "homepage": "https://huangd1999.github.io/",
+      "scholar": "https://scholar.google.com/citations?user=UER9hrAAAAAJ"
+    },
+    "joined": "2025-05-19",
+    "end": "2027-02-28",
+    "bio": null,
+    "sortOrder": 3
+  },
+  {
+    "id": "miaomiao-cai",
+    "name": "Miaomiao Cai",
+    "role": "postdoc",
+    "title": "Research Fellow",
+    "interests": [
+      "AI Security",
+      "Penetration Testing",
+      "Agent"
+    ],
+    "links": {
+      "email": "cmm.hfut@gmail.com",
+      "homepage": "https://miaomiao-cai2.github.io/",
+      "scholar": "https://scholar.google.com/citations?user=iqyPwGAAAAAJ"
+    },
+    "joined": "2026-01-18",
+    "end": "2027-03-31",
+    "bio": null,
+    "sortOrder": 4
+  },
+  {
+    "id": "jialai-wang",
+    "name": "Jialai Wang",
+    "role": "postdoc",
+    "title": "Research Fellow",
+    "interests": [
+      "AI Security",
+      "AI for security"
+    ],
+    "links": {
+      "email": "jialai@nus.edu.sg",
+      "homepage": "https://wjl123wjl.github.io/",
+      "scholar": "https://scholar.google.com/citations?user=wgAIE88AAAAJ"
+    },
+    "joined": "2026-03-23",
+    "end": "2027-03-23",
+    "bio": null,
+    "sortOrder": 5
+  },
+  {
+    "id": "tianyi-wu",
+    "name": "Tianyi Wu",
+    "role": "phd",
+    "title": "PhD Student (2024–)",
+    "interests": [
+      "LLM for Security",
+      "Long-Horizon Coding"
+    ],
+    "links": {
+      "email": "e1374454@u.nus.edu",
+      "homepage": "https://andrewwty.github.io",
+      "linkedin": "https://www.linkedin.com/in/andrew-wu-a75801181"
+    },
+    "joined": "2024-08-01",
+    "end": "2028-08-01",
+    "bio": "Co-supervised by See-Kiong Ng, Jiaheng Zhang.",
+    "sortOrder": 6
+  },
+  {
+    "id": "yue-liu",
+    "name": "Yue Liu",
+    "role": "phd",
+    "title": "PhD Student (2024–)",
+    "interests": [
+      "LLM",
+      "Agent",
+      "Safety"
+    ],
+    "links": {
+      "email": "yliu@u.nus.edu",
+      "homepage": "https://yueliu1999.github.io/",
+      "scholar": "https://scholar.google.com/citations?user=5tfpu3MAAAAJ"
+    },
+    "joined": "2024-08-05",
+    "end": "2027-06-01",
+    "bio": null,
+    "sortOrder": 7
+  },
+  {
+    "id": "xuan-zhang",
+    "name": "Xuan Zhang",
+    "role": "phd",
+    "title": "PhD Student (2025–)",
+    "interests": [
+      "Autonomous Agents",
+      "World Modeling"
+    ],
+    "links": {
+      "email": "xuanzhang@u.nus.edu",
+      "scholar": "https://scholar.google.com/citations?user=38G5WEwAAAAJ"
+    },
+    "joined": "2025-08-01",
+    "end": "2029-01-01",
+    "bio": null,
+    "sortOrder": 8
+  },
+  {
+    "id": "siyi-jiao",
+    "name": "Siyi Jiao",
+    "role": "phd",
+    "title": "PhD Student (2025–)",
+    "interests": [
+      "Image/Video Understanding",
+      "Image/Video Generation"
+    ],
+    "links": {
+      "email": "e1583406@u.nus.edu"
+    },
+    "joined": "2025-08-04",
+    "end": "2029-05-30",
+    "bio": null,
+    "sortOrder": 9
+  },
+  {
+    "id": "felicia-ediriweera-nor-n",
+    "name": "Felicia Ediriweera Norén",
+    "role": "ra",
+    "title": "Research Assistant",
+    "interests": [
+      "AI for security",
+      "cybersecurity"
+    ],
+    "links": {
+      "email": "feliciaedn@nus.edu.sg"
+    },
+    "joined": "2026-02-02",
+    "end": "2027-02-02",
+    "bio": null,
+    "sortOrder": 10
+  },
+  {
+    "id": "chenyang-li",
+    "name": "Chenyang Li",
+    "role": "ra",
+    "title": "Research Assistant",
+    "interests": [
+      "AI security",
+      "Embodied AI",
+      "Multimodality"
+    ],
+    "links": {
+      "email": "li_chenyang-ids@nus.edu.sg",
+      "homepage": "https://lichenyang0820.github.io/",
+      "scholar": "https://scholar.google.com/citations?user=6DhdaAsAAAAJ",
+      "linkedin": "https://www.linkedin.com/in/chenyang-li-a64063311"
+    },
+    "joined": "2026-02-23",
+    "end": "2027-02-23",
+    "bio": null,
+    "sortOrder": 11
+  },
+  {
+    "id": "zhanzhi-lou",
+    "name": "Zhanzhi Lou",
+    "role": "ra",
+    "title": "Research Assistant",
+    "interests": [
+      "LLM Agents",
+      "Machine Learning"
+    ],
+    "links": {
+      "email": "zzlou@u.nus.edu",
+      "homepage": "https://zzzlou.github.io/"
+    },
+    "joined": "2026-07-27",
+    "end": "2027-07-30",
+    "bio": null,
+    "sortOrder": 12
+  },
+  {
+    "id": "shuting-yang",
+    "name": "Shuting Yang",
+    "role": "master",
+    "title": "Master Student (2025–)",
+    "interests": [
+      "AI Security"
+    ],
+    "links": {
+      "email": "yang_shuting@u.nus.edu"
+    },
+    "joined": "2025-11-07",
+    "end": "2027-02-05",
+    "bio": null,
+    "sortOrder": 13
+  },
+  {
+    "id": "yichen-chen",
+    "name": "Yichen Chen",
+    "role": "master",
+    "title": "Master Student (2025–)",
+    "interests": [
+      "AI for Security",
+      "AI Security"
+    ],
+    "links": {
+      "email": "chenyichen@u.nus.edu",
+      "homepage": "https://yichenc1c.github.io/",
+      "scholar": "https://scholar.google.com/citations?user=PS_CX0AAAAAJ",
+      "linkedin": "https://www.linkedin.com/in/c1c"
+    },
+    "joined": "2025-12-01",
+    "end": "2027-02-01",
+    "bio": null,
+    "sortOrder": 14
+  },
+  {
+    "id": "junxue-chen",
+    "name": "Junxue Chen",
+    "role": "master",
+    "title": "Master Student (2026–)",
+    "interests": [
+      "AI Safety",
+      "Model Inference",
+      "Multimodal Large Models"
+    ],
+    "links": {
+      "email": "xuechen67v@u.nus.edu"
+    },
+    "joined": "2026-06-01",
+    "end": "2028-01-31",
+    "bio": null,
+    "sortOrder": 15
+  },
+  {
+    "id": "yihua-yang",
+    "name": "Yihua Yang",
+    "role": "master",
+    "title": "Master Student (2026–)",
+    "interests": [
+      "AI Security",
+      "Multimodal Large Language Models",
+      "Adversarial Robustness",
+      "Financial AI",
+      "Multi-Agent Systems"
+    ],
+    "links": {
+      "email": "yangyihua@u.nus.edu"
+    },
+    "joined": "2026-07-20",
+    "end": "2028-01-01",
+    "bio": null,
+    "sortOrder": 16
+  },
+  {
+    "id": "yuting-yin",
+    "name": "Yuting Yin",
+    "role": "master",
+    "title": "Master Student (2026–)",
+    "interests": [
+      "Social Simulation"
+    ],
+    "links": {
+      "email": "yuting.yin@u.nus.edu"
+    },
+    "joined": "2026-08-01",
+    "end": null,
+    "bio": null,
+    "sortOrder": 17
+  },
+  {
+    "id": "mingjun-mao",
+    "name": "Mingjun Mao",
+    "role": "master",
+    "title": "Master Student (2026–)",
+    "interests": [
+      "Machine Unlearning",
+      "Embodied AI"
+    ],
+    "links": {
+      "email": "kable3.mj@gmail.com",
+      "homepage": "https://gitdrowner.github.io/"
+    },
+    "joined": "2026-08-01",
+    "end": "2027-12-01",
+    "bio": null,
+    "sortOrder": 18
+  },
+  {
+    "id": "ziqing-liu",
+    "name": "Ziqing Liu",
+    "role": "master",
+    "title": "Master Student (2026–)",
+    "interests": [
+      "Multimodal Attack and Defense",
+      "Reinforcement Learning"
+    ],
+    "links": {
+      "email": "ziqing.liu@u.nus.edu"
+    },
+    "joined": "2026-08-01",
+    "end": "2027-12-01",
+    "bio": null,
+    "sortOrder": 19
+  },
+  {
+    "id": "xiaowei-li",
+    "name": "Xiaowei Li",
+    "role": "master",
+    "title": "Master Student (2026–)",
+    "interests": [
+      "Security Defense in Self-Evolving Agentic Systems"
+    ],
+    "links": {
+      "email": "e0006340@u.nus.edu"
+    },
+    "joined": "2026-08-03",
+    "end": null,
+    "bio": null,
+    "sortOrder": 20
+  },
+  {
+    "id": "gangyi-zhang",
+    "name": "Gangyi Zhang",
+    "role": "master",
+    "title": "Master Student (2026–)",
+    "interests": [
+      "World Models",
+      "Embodied AI Safety",
+      "LLM Agents",
+      "Social Simulation"
+    ],
+    "links": {
+      "email": "gangyiz@u.nus.edu"
+    },
+    "joined": "2026-08-11",
+    "end": "2028-06-30",
+    "bio": null,
+    "sortOrder": 21
+  },
+  {
+    "id": "xuanpu-zhang",
+    "name": "Xuanpu Zhang",
+    "role": "master",
+    "title": "Master Student (2026–)",
+    "interests": [
+      "Multi Agent Security",
+      "Agent Harness"
+    ],
+    "links": {
+      "email": "xuanpu.zhang@u.nus.edu",
+      "homepage": "https://huiyuanxp.com",
+      "linkedin": "https://www.linkedin.com/in/xuanpu-zhang-3bb575264"
+    },
+    "joined": "2026-08-27",
+    "end": null,
+    "bio": null,
+    "sortOrder": 23
+  },
+  {
+    "id": "jiaxing-li",
+    "name": "Jiaxing Li",
+    "role": "master",
+    "title": "Master Student (2026–)",
+    "interests": [
+      "AI Security"
+    ],
+    "links": {
+      "email": "lijiaxing@u.nus.edu",
+      "homepage": "https://github.com/liaboveall"
+    },
+    "joined": "2026-11-10",
+    "end": "2027-03-31",
+    "bio": null,
+    "sortOrder": 24
+  },
+  {
+    "id": "yuanjie-zhao",
+    "name": "Yuanjie Zhao",
+    "role": "intern",
+    "title": "Visiting Student · South China University of Technology",
+    "interests": [
+      "Vision-Language Model Security"
+    ],
+    "links": {
+      "email": "y56517374@gmail.com"
+    },
+    "joined": "2026-07-20",
+    "end": null,
+    "bio": null,
+    "sortOrder": 25
+  },
+  {
+    "id": "tingchao-fu",
+    "name": "Tingchao Fu",
+    "role": "intern",
+    "title": "CSC Visiting Student · Yunnan University",
+    "interests": [
+      "Agentic Security"
+    ],
+    "links": {
+      "email": "futingchao@outlook.com",
+      "homepage": "https://tingchaofu.github.io/",
+      "scholar": "https://scholar.google.com/citations?user=F1ES5loAAAAJ"
+    },
+    "joined": "2026-07-20",
+    "end": "2027-06-20",
+    "bio": null,
+    "sortOrder": 26
+  },
+  {
+    "id": "haoran-li",
+    "name": "Haoran Li",
+    "role": "intern",
+    "title": "CSC Visiting Student · Northeastern University",
+    "interests": [
+      "3D computer vision",
+      "AI security"
+    ],
+    "links": {
+      "email": "lihaorantcm@foxmail.com",
+      "homepage": "https://lihaorantcm.github.io/",
+      "scholar": "https://scholar.google.com/citations?user=b-zGwNIAAAAJ"
+    },
+    "joined": "2026-08-02",
+    "end": "2026-07-31",
+    "bio": null,
+    "sortOrder": 27
+  },
+  {
+    "id": "dayang-li",
+    "name": "Dayang Li",
+    "role": "intern",
+    "title": "Intern · Yunnan University",
+    "interests": [
+      "Agent Security"
+    ],
+    "links": {
+      "email": "1204749056a@gmail.com"
+    },
+    "joined": "2026-08-05",
+    "end": "2027-07-01",
+    "bio": null,
+    "sortOrder": 28
+  },
+  {
+    "id": "yunhe-zhang",
+    "name": "Yunhe Zhang",
+    "role": "intern",
+    "title": "Intern · University of Macau",
+    "interests": [
+      "Anomaly Detection"
+    ],
+    "links": {
+      "email": "zhangyhannie@gmail.com",
+      "scholar": "https://scholar.google.com/citations?user=xODtRUwAAAAJ"
+    },
+    "joined": "2026-11-01",
+    "end": "2027-11-01",
+    "bio": null,
+    "sortOrder": 29
+  },
+  {
+    "id": "tongrui-ye",
+    "name": "Tongrui Ye",
+    "role": "intern",
+    "title": "Visiting Student · Tongji University",
+    "interests": [
+      "Embodied Intelligence",
+      "Psychology"
+    ],
+    "links": {
+      "email": "2433480@tongji.edu.cn"
+    },
+    "joined": "2026-12-01",
+    "end": "2027-08-31",
+    "bio": null,
+    "sortOrder": 39
+  },
+  {
+    "id": "wenjie-feng",
+    "name": "Wenjie Feng",
+    "role": "alumni",
+    "title": "Research Fellow (2020–2025) · Now Professor at USTC",
+    "interests": [
+      "Trustworthy & Secure AI",
+      "Graph Mining",
+      "ML Privacy"
+    ],
+    "links": {
+      "email": "wenchiehfeng.us@gmail.com",
+      "homepage": "https://wenchieh.github.io/",
+      "scholar": "https://scholar.google.com/citations?user=EV1kntYAAAAJ",
+      "github": "https://github.com/wenchieh",
+      "linkedin": "https://www.linkedin.com/in/wenjie-feng-2428b94b"
+    },
+    "joined": "2020-10-01",
+    "end": "2025-01-31",
+    "bio": "Now Professor at University of Science and Technology of China.",
+    "sortOrder": 30
+  },
+  {
+    "id": "mingzhe-du",
+    "name": "Mingzhe Du",
+    "role": "alumni",
+    "title": "Research Assistant (2021–2026) · Now Research Scientist at TikTok",
+    "interests": [
+      "Code Generation"
+    ],
+    "links": {
+      "email": "dumingzhex@gmail.com",
+      "homepage": "https://mingzhe.space",
+      "scholar": "https://scholar.google.com/citations?user=CJHW1IgAAAAJ",
+      "linkedin": "https://www.linkedin.com/in/dumingzhe"
+    },
+    "joined": "2021-08-03",
+    "end": "2026-11-01",
+    "bio": "Now Research Scientist at TikTok.",
+    "sortOrder": 31
+  },
+  {
+    "id": "huijun-liu",
+    "name": "Huijun Liu",
+    "role": "alumni",
+    "title": "Research Fellow (2024–2025) · Now Research Fellow at NUDT",
+    "interests": [
+      "LLM Security",
+      "Agent Security",
+      "Embodied AI Security"
+    ],
+    "links": {
+      "email": "lhj12uestc@163.com"
+    },
+    "joined": "2024-09-02",
+    "end": "2025-09-02",
+    "bio": "Now Research Fellow at National University of Defense Technology.",
+    "sortOrder": 32
+  },
+  {
+    "id": "brian-formento",
+    "name": "Brian Formento",
+    "role": "alumni",
+    "title": "PhD (2025) · Now ML Scientist at Safe Intelligence",
+    "interests": [
+      "Adversarial Robustness",
+      "Natural Language Processing",
+      "Computer Vision"
+    ],
+    "links": {
+      "homepage": "https://brianformento.com/",
+      "scholar": "https://scholar.google.com/citations?user=iBPtOTQAAAAJ&hl=en",
+      "github": "https://github.com/aniloid2",
+      "linkedin": "https://linkedin.com/in/brian-formento-45757a66"
+    },
+    "joined": null,
+    "end": "2025-12-31",
+    "bio": "Machine Learning Scientist at Safe Intelligence.",
+    "sortOrder": 33
+  },
+  {
+    "id": "svetlana-churina",
+    "name": "Svetlana Churina",
+    "role": "phd",
+    "title": "PhD Student (2026–)",
+    "interests": [
+      "AI Safety"
+    ],
+    "links": {
+      "email": "e0674566@u.nus.edu"
+    },
+    "joined": "2026-08-03",
+    "end": "2030-07-31",
+    "bio": null,
+    "sortOrder": 34
+  },
+  {
+    "id": "jiale-li",
+    "name": "Jiale Li",
+    "role": "alumni",
+    "title": "Master Student (2024–2026) · Now at Tencent",
+    "interests": [
+      "Financial AI",
+      "AI Agents",
+      "Adversarial Attacks"
+    ],
+    "links": {
+      "email": "e1351034@u.nus.edu"
+    },
+    "joined": "2024-08-04",
+    "end": "2026-01-30",
+    "bio": "Now at Tencent.",
+    "sortOrder": 35
+  },
+  {
+    "id": "bin-ji",
+    "name": "Bin Ji",
+    "role": "alumni",
+    "title": "Research Fellow (2023–2024) · Now at NUDT",
+    "interests": [
+      "Agent Operating Systems"
+    ],
+    "links": {
+      "email": "jibin@nudt.edu.cn",
+      "scholar": "https://scholar.google.com/citations?user=31ZXPVQAAAAJ"
+    },
+    "joined": "2023-03-06",
+    "end": "2024-06-20",
+    "bio": "Now at National University of Defense Technology.",
+    "sortOrder": 36
+  },
+  {
+    "id": "maxim-yam",
+    "name": "Maxim Yam",
+    "role": "master",
+    "title": "Master Student (2026–)",
+    "interests": [
+      "Adversarial Defense",
+      "Machine Learning"
+    ],
+    "links": {
+      "email": "maxim.yam@u.nus.edu",
+      "linkedin": "https://www.linkedin.com/in/maxim-yam"
+    },
+    "joined": "2026-08-09",
+    "end": "2027-12-01",
+    "bio": null,
+    "sortOrder": 37
+  },
+  {
+    "id": "ting-xu",
+    "name": "Ting Xu",
+    "role": "master",
+    "title": "Master Student (2026–)",
+    "interests": [
+      "AI for Security"
+    ],
+    "links": {
+      "email": "ting.xu@u.nus.edu"
+    },
+    "joined": "2026-09-01",
+    "end": "2027-09-01",
+    "bio": null,
+    "sortOrder": 38
+  }
+]

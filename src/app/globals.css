@@ -1,0 +1,524 @@
+@import "tailwindcss";
+
+/*
+ * IDSec Liquid Glass
+ * Five base colours; every other colour is mixed from them (oklab), so changing the
+ * five values re-themes the whole site. Glass = translucent fill + backdrop blur +
+ * edge highlights, floating on soft colour blobs.
+ */
+:root {
+  /* base colours */
+  --ink: #010303;
+  --primary: #f5a774;
+  --accent: #e9ba9b;
+  --mid: #7b9a9c;
+  --light: #a6b0b1;
+  --ground: #ffffff; /* what the neutrals are mixed towards */
+
+  /* derived neutrals */
+  --bg: color-mix(in oklab, var(--light) 28%, var(--ground));
+  --paper: color-mix(in oklab, var(--light) 10%, var(--ground));
+  --tint: color-mix(in oklab, var(--light) 40%, var(--ground));
+  --surface: color-mix(in oklab, var(--light) 55%, var(--ground));
+  --line: color-mix(in oklab, var(--mid) 40%, var(--bg));
+  --line-soft: color-mix(in oklab, var(--mid) 22%, var(--bg));
+  --muted: color-mix(in oklab, var(--mid) 50%, var(--ink));
+  --primary-ink: color-mix(in oklab, var(--primary) 65%, var(--ink));
+  --accent-ink: color-mix(in oklab, var(--accent) 60%, var(--ink));
+
+  /* glass */
+  --glass-fill: color-mix(in oklab, var(--paper) 40%, transparent);
+  --glass-fill-hover: color-mix(in oklab, var(--paper) 50%, transparent);
+  --glass-fill-solid: color-mix(in oklab, var(--paper) 88%, transparent);
+  --glass-dark: color-mix(in oklab, var(--ink) 86%, transparent);
+  --glass-edge: rgba(255, 255, 255, 0.58);
+  --glass-edge-dark: rgba(255, 255, 255, 0.3);
+  --sheen-top: rgba(255, 255, 255, 0.9);
+  --sheen-bottom: rgba(255, 255, 255, 0.25);
+  --sheen-inner: rgba(255, 255, 255, 0.16);
+  --sheen-streak: rgba(255, 255, 255, 0.55);
+  --sheen-spot: rgba(255, 255, 255, 0.6);
+  --btn-fill: color-mix(in oklab, var(--paper) 26%, transparent);
+  --btn-fill-hover: color-mix(in oklab, var(--paper) 55%, transparent);
+  --chip-fill: color-mix(in oklab, var(--paper) 14%, transparent);
+  --row-hover: color-mix(in oklab, var(--paper) 45%, transparent);
+  --media-fill: color-mix(in oklab, var(--surface) 60%, transparent);
+  --blob-strength: 1;
+
+  /* radii */
+  --radius-pill: 980px;
+  --radius-card: 32px;
+  --radius-footer: 28px;
+  --radius-paper: 24px;
+  --radius-media: 22px;
+  --radius-thumb: 16px;
+  --radius-row: 14px;
+
+  /* names the admin pages and older components use, mapped onto the new palette */
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --nav: var(--glass-fill);
+  --accent-strong: var(--ink);
+  --nus-blue: var(--ink);
+  --nus-orange: var(--accent);
+  --link: #1e5aa8; /* clickable names and inline links */
+}
+
+/*
+ * Dark theme is opt-in via the header toggle (sets data-theme="dark" on <html>).
+ * It is derived from the same formulas — the design work so far covers the light theme only.
+ */
+:root[data-theme="dark"] {
+  --ink: #f1f4f4;
+  --mid: #8fa9ab;
+  --light: #6f7b7d;
+  --ground: #0a0d0e;
+  --glass-fill: color-mix(in oklab, var(--paper) 46%, transparent);
+  --glass-fill-hover: color-mix(in oklab, var(--paper) 60%, transparent);
+  --glass-edge: rgba(255, 255, 255, 0.14);
+  --glass-edge-dark: rgba(0, 0, 0, 0.2);
+  --sheen-top: rgba(255, 255, 255, 0.16);
+  --sheen-bottom: rgba(255, 255, 255, 0.04);
+  --sheen-inner: rgba(255, 255, 255, 0.03);
+  --sheen-streak: rgba(255, 255, 255, 0.07);
+  --sheen-spot: rgba(255, 255, 255, 0.1);
+  --blob-strength: 0.55;
+  --link: #7fb0ec;
+  color-scheme: dark;
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-link: var(--link);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-accent: var(--primary-ink);
+  --color-accent-strong: var(--accent-strong);
+  --color-card: var(--card);
+  --color-nus-blue: var(--nus-blue);
+  --color-nus-orange: var(--nus-orange);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-primary-ink: var(--primary-ink);
+  --color-glow: var(--accent);
+  --font-sans: var(--font-inter), -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius-apple: 18px;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* in the base layer so utilities such as text-link can recolour a link */
+@layer base {
+  a {
+    color: inherit;
+  }
+}
+
+/* ---------- page ground: soft colour blobs that scroll with the page ---------- */
+.lg-page {
+  position: relative;
+  isolation: isolate;
+  /* clip, not hidden: hidden would make this a scroll container and break the sticky header */
+  overflow: clip;
+}
+.lg-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--blob-strength);
+  background-image:
+    radial-gradient(circle 520px at 12% 320px, color-mix(in oklab, var(--accent) 55%, transparent), transparent 100%),
+    radial-gradient(circle 500px at 92% 560px, color-mix(in oklab, var(--primary) 40%, transparent), transparent 100%),
+    radial-gradient(circle 340px at 46% 620px, color-mix(in oklab, var(--mid) 35%, transparent), transparent 100%),
+    radial-gradient(circle 460px at 94% 1540px, color-mix(in oklab, var(--accent) 40%, transparent), transparent 100%),
+    radial-gradient(circle 480px at 6% 2200px, color-mix(in oklab, var(--mid) 40%, transparent), transparent 100%);
+  background-size: 100% 2700px;
+  background-repeat: repeat-y;
+}
+/* glow that follows the pointer (position written to --gx / --gy by GlassPointer) */
+.lg-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  background: radial-gradient(
+    circle 460px at var(--gx, 50%) var(--gy, 8%),
+    color-mix(in oklab, var(--accent) 34%, transparent) 0%,
+    color-mix(in oklab, var(--paper) 22%, transparent) 40%,
+    transparent 72%
+  );
+}
+.lg-page:hover .lg-glow {
+  opacity: var(--blob-strength);
+}
+
+/* ---------- layout helpers ---------- */
+.lg-wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--primary-ink);
+}
+.page-title {
+  font-size: clamp(40px, 6vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+}
+.section-title {
+  font-size: clamp(30px, 4.4vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+.feature-title {
+  font-size: clamp(24px, 3.4vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.lead {
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+/* ---------- glass card ---------- */
+.lg {
+  position: relative;
+  isolation: isolate;
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-edge);
+  box-shadow:
+    inset 0 1px 0 var(--sheen-top),
+    inset 0 -1px 0 var(--sheen-bottom),
+    inset 0 0 28px var(--sheen-inner),
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 14px 30px -18px color-mix(in oklab, #010303 34%, transparent);
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.4s ease;
+}
+.lg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(140deg, var(--sheen-streak) 0%, transparent 36%, transparent 60%, var(--sheen-inner) 100%);
+  opacity: 0.8;
+  transition: opacity 0.5s;
+}
+.lg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle 260px at var(--mx, 30%) var(--my, 30%), var(--sheen-spot) 0%, var(--sheen-inner) 42%, transparent 72%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.lg:hover {
+  transform: translateY(-6px);
+  background: var(--glass-fill-hover);
+  box-shadow:
+    inset 0 1px 0 var(--sheen-top),
+    inset 0 -1px 0 var(--sheen-bottom),
+    inset 0 0 32px var(--sheen-inner),
+    0 2px 4px rgba(0, 0, 0, 0.04),
+    0 34px 56px -26px color-mix(in oklab, #010303 42%, transparent),
+    0 14px 24px -16px color-mix(in oklab, #010303 22%, transparent);
+}
+.lg:hover::before,
+.lg:hover::after {
+  opacity: 1;
+}
+.lg-still:hover {
+  transform: none;
+}
+.lg-dark {
+  background: var(--glass-dark);
+  border-color: var(--glass-edge-dark);
+  color: var(--paper);
+}
+
+/* ---------- glass button / nav item / chip ---------- */
+.lg-btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--btn-fill);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  font: inherit;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.lg-btn::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 150px at var(--mx, 50%) var(--my, 50%),
+    #ffffff 0%,
+    color-mix(in oklab, var(--accent) 90%, #ffffff) 28%,
+    color-mix(in oklab, var(--accent) 45%, transparent) 60%,
+    transparent 85%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.lg-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle 70px at var(--mx, 50%) var(--my, 50%), var(--sheen-spot) 0%, transparent 72%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.lg-btn:hover,
+.lg-btn:focus-visible {
+  outline: none;
+  border-color: color-mix(in oklab, var(--accent) 55%, #ffffff);
+  background: var(--btn-fill-hover);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 var(--sheen-top),
+    inset 0 0 12px color-mix(in oklab, var(--accent) 18%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--accent) 40%, transparent),
+    0 0 22px -2px color-mix(in oklab, var(--accent) 65%, transparent),
+    0 10px 20px -12px color-mix(in oklab, #010303 38%, transparent);
+}
+.lg-btn:hover::before,
+.lg-btn:hover::after,
+.lg-btn:focus-visible::before {
+  opacity: 1;
+}
+.lg-btn.is-active {
+  background: var(--glass-dark);
+  color: var(--paper);
+}
+.lg-btn.is-cta {
+  background: color-mix(in oklab, var(--accent) 24%, transparent);
+  font-weight: 600;
+}
+.lg-btn.is-cta:hover {
+  background: color-mix(in oklab, var(--accent) 36%, transparent);
+}
+.lg-btn-sm {
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.lg-btn-md {
+  padding: 10px 18px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.lg-btn-nav {
+  padding: 9px 17px;
+  font-size: 14px;
+}
+.lg-btn-icon {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  justify-content: center;
+}
+
+/* ---------- list row, media placeholder ---------- */
+.lg-row {
+  border-radius: var(--radius-row);
+  transition: background 0.3s ease;
+}
+.lg-row:hover {
+  background: var(--row-hover);
+}
+.lg-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+  padding: 12px;
+  background: var(--media-fill);
+  color: var(--muted);
+  overflow: hidden;
+}
+
+/* Graphics drawn in dark ink on a transparent ground: give them a light plate in the dark theme. */
+:root[data-theme="dark"] .on-light {
+  background: #f3f5f5;
+  border-radius: var(--radius-paper);
+  padding: clamp(12px, 2.5vw, 24px);
+  box-sizing: border-box;
+}
+
+/* focus ring for plain links and inputs (glass buttons have their own) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--primary-ink);
+  outline-offset: 2px;
+}
+.lg-btn:focus-visible {
+  outline: none;
+}
+
+/* without backdrop-filter the glass has to stay readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .lg {
+    background: var(--glass-fill-solid);
+  }
+  .lg-btn {
+    background: color-mix(in oklab, var(--paper) 70%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .lg,
+  .lg-btn,
+  .lg-row,
+  .lg-glow {
+    transition: none;
+  }
+  .lg:hover,
+  .lg-btn:hover {
+    transform: none;
+  }
+}
+
+/* ---------- classes still used by the admin pages ---------- */
+.headline {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+.subhead {
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.link-more {
+  color: var(--primary-ink);
+  white-space: nowrap;
+}
+.link-more:hover {
+  text-decoration: underline;
+}
+.link-more::after {
+  content: " ›";
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 980px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn-primary:hover {
+  background: color-mix(in oklab, var(--ink) 82%, var(--paper));
+}
+.btn-secondary {
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.btn-secondary:hover {
+  background: var(--row-hover);
+}
+.card {
+  background: var(--glass-fill-solid);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-paper);
+  box-shadow: 0 14px 30px -18px color-mix(in oklab, #010303 34%, transparent);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.1rem 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: all 0.15s;
+}
+a.chip:hover {
+  border-color: var(--primary-ink);
+  color: var(--primary-ink);
+}
